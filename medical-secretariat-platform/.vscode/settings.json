@@ -1,0 +1,4 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "cmake.sourceDirectory": "C:/Users/hp/Desktop/medical-secretariat-platform/mobile/linux"
+}

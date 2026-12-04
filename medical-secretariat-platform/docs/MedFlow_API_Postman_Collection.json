@@ -1,0 +1,176 @@
+{
+	"info": {
+		"_postman_id": "medflow-api-collection-2026",
+		"name": "MedFlow Smart Medical Secretariat API",
+		"description": "Collection d'endpoints REST pour MedFlow - Secrétariat Médical Intelligent (FastAPI, PostgreSQL, MinIO, JWT).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"sarah.trabelsi@medflow.tn\",\n  \"password\": \"secretary123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Get Me",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Authorization", "value": "Bearer {{access_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "me"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Appointments",
+			"item": [
+				{
+					"name": "List Appointments",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/appointments?date=2026-08-04",
+							"host": ["{{base_url}}"],
+							"path": ["appointments"],
+							"query": [{ "key": "date", "value": "2026-08-04" }]
+						}
+					}
+				},
+				{
+					"name": "Available Slots",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/appointments/available-slots?doctor_id=1&date=2026-08-04",
+							"host": ["{{base_url}}"],
+							"path": ["appointments", "available-slots"],
+							"query": [
+								{ "key": "doctor_id", "value": "1" },
+								{ "key": "date", "value": "2026-08-04" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Confirm Appointment",
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/appointments/confirm?appointment_id=1",
+							"host": ["{{base_url}}"],
+							"path": ["appointments", "confirm"],
+							"query": [{ "key": "appointment_id", "value": "1" }]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Billing",
+			"item": [
+				{
+					"name": "Get Patient Billings",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/billing/patient/1",
+							"host": ["{{base_url}}"],
+							"path": ["billing", "patient", "1"]
+						}
+					}
+				},
+				{
+					"name": "Record Payment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"billing_id\": 1,\n  \"amount\": 20.0,\n  \"method\": \"cash\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/billing/1/payment",
+							"host": ["{{base_url}}"],
+							"path": ["billing", "1", "payment"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Chatbot & AI Agent",
+			"item": [
+				{
+					"name": "Send AI Message",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"user_id\": 1,\n  \"message\": \"Je veux demander un certificat médical\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/chatbot/message",
+							"host": ["{{base_url}}"],
+							"path": ["chatbot", "message"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Dashboard",
+			"item": [
+				{
+					"name": "Secretary Dashboard",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/dashboard/secretary",
+							"host": ["{{base_url}}"],
+							"path": ["dashboard", "secretary"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
